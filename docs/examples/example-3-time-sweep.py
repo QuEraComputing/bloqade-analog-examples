@@ -232,7 +232,7 @@ rydberg_densities_67_sweep = densities.loc[5, 0:10].values
 
 plt.bar(site_indices, rydberg_densities_67_sweep, color="#C8447C")
 plt.xticks(site_indices)
-plt.title("Z2 Phase Rydberg Densities for 2.27$\mu$s Total Pulse Duration")
+plt.title(r"Z2 Phase Rydberg Densities for 2.27$\mu$s Total Pulse Duration")
 plt.xlabel("Atom Site Index")
 plt.ylabel("Rydberg Density")
 
@@ -252,7 +252,7 @@ plt.xticks(
     [x for x in range(len(emu_sweep_times))], [round(dur, 2) for dur in emu_sweep_times]
 )
 plt.yticks(site_indices)
-plt.xlabel("Sweep Time ($\mu$s)")
+plt.xlabel(r"Sweep Time ($\mu$s)")
 plt.ylabel("Atom Site Index")
 plt.colorbar(im, shrink=0.6)
 

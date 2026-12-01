@@ -193,7 +193,7 @@ for ax, rydberg_state, color in zip(axs, ["0", "1", "2"], emu_colors):
     emu_lines.append(emu_line)
     hw_lines.append(hw_line)
 
-    ax.set_xlabel("time ($\mu s$)")
+    ax.set_xlabel(r"time ($\mu s$)")
     ax.set_ylabel("Probability")
 
 ax.legend(handles=[*hw_lines, emu_lines[-1]])
