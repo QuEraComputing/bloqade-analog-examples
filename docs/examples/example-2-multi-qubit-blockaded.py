@@ -181,6 +181,6 @@ ax.plot(emu_run_times, emu_densities_summed, label="Emulator", color="#878787")
 # hardware
 ax.plot(hw_run_times, hardware_densities_summed, label="QPU", color="#6437FF")
 ax.legend()
-ax.set_xlabel("Time ($\mu s$)")
+ax.set_xlabel(r"Time ($\mu s$)")
 ax.set_ylabel("Sum of Rydberg Densities")
 plt.show()

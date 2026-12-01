@@ -185,6 +185,6 @@ plt.plot(emu_run_times, emu_z2_prob, label="Emulator", color="#878787")
 plt.plot(hw_run_times, hw_z2_prob, label="QPU", color="#6437FF")
 
 plt.legend()
-plt.xlabel("Time ($\mu s$)")
+plt.xlabel(r"Time ($\mu s$)")
 plt.ylabel("Z2-state Probability")
 plt.show()
