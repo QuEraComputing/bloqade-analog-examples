@@ -69,7 +69,15 @@ lattice_spacing = 6.1
 min_time_step = 0.05
 
 # %% [markdown]
-# We choose a maximum Rabi amplitude of 15.8 MHz.
+# A note on units: Bloqade takes Rabi amplitudes and detunings as angular frequencies
+# in rad/μs and times in μs. To convert a value to an ordinary frequency in MHz,
+# divide by $2\pi$. For example, $15.8 \, \text{rad/μs} = 2\pi \times 2.51 \, \text{MHz}$.
+# Papers and the Julia version of Bloqade usually write the same quantities as
+# $2\pi \times$ (frequency in MHz).
+
+# We choose a maximum Rabi amplitude of $15.8 \, \text{rad/μs}$
+# ($2\pi \times 2.5 \, \text{MHz}$), which is the largest Rabi frequency Aquila supports
+# (`rabi_frequency_max` in the hardware capabilities).
 # Pushing the Rabi amplitude as high as we can minimizes the protocol duration,
 # but maintains the same pulse area, $\Omega t$. For this reason, in many cases,
 # maximizing the Rabi frequency is considered good practice for minimizing decoherence effects.
@@ -79,11 +87,11 @@ rabi_amplitude_values = [0.0, 15.8, 15.8, 0.0]
 
 # %% [markdown]
 # The lattice spacing and Rabi amplitudes give us a nearest neighbor interaction strength:
-# $$V_{{i},{i+1}} = \frac{C_6}{a^6} \approx 105.21 \, \text{MHz} \gg \Omega = 15.8 \, \text{MHz}$$
+# $$V_{{i},{i+1}} = \frac{C_6}{a^6} \approx 105.21 \, \text{rad/μs} \gg \Omega = 15.8 \, \text{rad/μs}$$
 # where $C_6 = 2\pi \times 862690 \, \text{MHz} \, \mu \text{m}^6$ is our van der Waals coefficient
 # for Aquila hardware and $a$ is the lattice spacing we defined earlier.
 # Our interaction strength for next-nearest neighbors is quite low comparatively:
-# $$V_{{i},{i+2}} = \frac{C_6}{(2a)^6} \approx 1.64 \, \text{MHz} \ll \Omega = 15.8 \, \text{MHz}$$
+# $$V_{{i},{i+2}} = \frac{C_6}{(2a)^6} \approx 1.64 \, \text{rad/μs} \ll \Omega = 15.8 \, \text{rad/μs}$$
 # The Rydberg interaction term dominates for nearest neighbor spacing, while the Rabi coupling dominates
 # for next-nearest neighbors.
 # This increases the probability of realizing a Rydberg blockade for nearest neighbors,
@@ -100,10 +108,19 @@ rabi_detuning_values = [-16.33, -16.33, 16.33, 16.33]
 # Then, we transition to large positive detuning values where the Rydberg state
 # becomes energetically favorable and inter-atomic interactions become more important.
 
-# The maximum absolute detuning value of $16.33 \, \text{MHz}$ gives us a Rydberg blockade radius
-# $$R_b = \Bigl(\frac{C_6}{\sqrt{\Delta^2+\Omega^2}}\Bigr)^{1/6} \approx 7.88 \mu \text{m}$$
+# The detuning sweeps between $\pm 16.33 \, \text{rad/μs}$ ($\pm 2\pi \times 2.6 \, \text{MHz}$),
+# about the same size as the maximum Rabi amplitude. At the end of the sweep this gives
+# a Rydberg blockade radius
+# $$R_b = \Bigl(\frac{C_6}{\sqrt{\Delta^2+\Omega^2}}\Bigr)^{1/6} \approx 7.88 \, \mu \text{m}$$
 # Typically, we define the lattice spacing such that $a < R_b < 2a$ for a good blockade approximation
-# and Z2 state probability.
+# and Z2 state probability. Here $a = 6.1 \, \mu\text{m}$ and $2a = 12.2 \, \mu\text{m}$,
+# so nearest neighbors are blockaded and next-nearest neighbors are not.
+
+# The adiabatic tutorial for Bloqade.jl uses $\Omega_{max} = 2\pi \times 4.3 \, \text{MHz}$
+# and $\Delta = \pm 2\pi \times 15 \, \text{MHz}$. In rad/μs those are $27.0$ and $\pm 94.2$.
+# $27.0 \, \text{rad/μs}$ is above Aquila's $15.8 \, \text{rad/μs}$ Rabi limit, so that
+# schedule only runs on an emulator. The values in this example stay within the hardware
+# limits, so the same program runs on both the emulator and Aquila.
 
 # Lastly, we define a set of test durations over which to execute our pulses
 # and write the instructions for our program.
